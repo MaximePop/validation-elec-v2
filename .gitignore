@@ -4,6 +4,7 @@ __pycache__/
 depots/
 depots_ref/
 etalon-elec/
+stack/
 rapports/
 .playwright-mcp/
 *.log

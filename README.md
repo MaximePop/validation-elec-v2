@@ -2,7 +2,7 @@
 
 Suite autonome et reproductible de contrôle qualité pour la migration des éditions **ÉLEC** (École nationale des chartes – PSL) vers **DoTS (BaseX)** et **dots-vue**.
 
-Elle regroupe **43 scripts Python**, les outils hors ligne (`Saxon-HE`, `Jing`, `BaseX.jar`, `tei_all.rng`, schémas RelaxNG de l'École, `axe-core`), le générateur de mapping (`builder/`), la source de vérité [`corpus.json`](corpus.json), le registre de dérogations [`derogations.json`](derogations.json) et les rapports de référence des passes du 17–18/12/2026.
+Elle regroupe **45 scripts Python**, les outils hors ligne (`Saxon-HE`, `Jing`, `BaseX.jar`, `tei_all.rng`, schémas RelaxNG de l'École, `axe-core`), un **jeu de démonstration embarqué** (`fixtures/` + `recette.py auto-test`), un **installeur clé en main** (`bootstrap.py` / `recette.py installer` & `charger`), le générateur de mapping (`builder/`), la source de vérité [`corpus.json`](corpus.json), le registre de dérogations [`derogations.json`](derogations.json) et les rapports de référence des passes du 17–18/12/2026.
 
 > **Documentation détaillée**
 > - Catalogue complet de tous les contrôles exécutés sur les dépôts et les éditions : **[`CONTROLES.md`](CONTROLES.md)**
@@ -42,26 +42,35 @@ Elle regroupe **43 scripts Python**, les outils hors ligne (`Saxon-HE`, `Jing`, 
 - **Java 17+** (requis pour V1 `Jing`, `Saxon-HE`, `BaseX.jar` et les tests XQUnit)
 - **Node.js 18+** (uniquement si vous lancez `dots-vue` via `recette.py vue`)
 
-### Mise en place en 4 commandes
+### Mise en place clé en main après `git clone`
+
+> Les corpus ÉLEC (~1 Go de sources XML/images + ~11 Go de bases BaseX) ne sont pas copiés dans ce dépôt : ils vivent déjà dans leurs dépôts GitHub (`chartes/*`, `dots-suite/*`). La commande `recette.py installer` les récupère et configure automatiquement votre poste.
 
 ```powershell
-# 1. Cloner ce dépôt et préparer la configuration locale (.env n'est pas versionné)
+# 1. Cloner ce dépôt et installer les dépendances Python + Playwright
 git clone https://github.com/MaximePop/validation-elec-v2.git
 Set-Location validation-elec-v2
-Copy-Item .env.example .env    # adapter les chemins locaux VCE_* si vos dépôts sont ailleurs
-
-# 2. Installer les dépendances Python et les navigateurs Playwright
 python -m pip install -r requirements.txt
 python -m playwright install chromium firefox webkit
 
-# 3. (Optionnel sur poste vierge) Cloner les dépôts corpus dans ./depots/ et vérifier outils/
-python valider.py --installer
+# 2. Vérifier immédiatement la chaîne hors ligne (sans rien télécharger d'autre)
+python recette.py auto-test
 
-# 4. Vérifier l'environnement complet (outils, binaires Playwright, services, corpus.json ↔ DTS)
+# 3. Récupérer automatiquement les dépôts corpus + settings + hteiml + générer .env
+#    Option A (contrôles statiques V1/V12/V13 ou si DoTS/dots-vue tournent déjà) :
+python recette.py installer --coll actifs
+
+#    Option B (poste vierge : installe AUSSI DoTS + BaseX 12.4 + dots-vue dans ./stack/) :
+python recette.py installer --coll actifs --avec-serveurs
+
+# 4. Si Option B : charger un ou plusieurs corpus dans BaseX (sans Git Bash ni WSL)
+python recette.py charger --coll christofle,editsdepacification
+
+# 5. Vérifier l'environnement complet (outils, Playwright, serveurs, corpus.json ↔ DTS)
 python recette.py check-env
 ```
 
-*(Sous Linux/macOS, remplacer `Copy-Item` par `cp` et `Set-Location` par `cd`.)*
+*(Sous Linux/macOS, remplacer `Set-Location` par `cd`. Ajouter `--dry-run` à `installer` ou `charger` pour prévisualiser les actions sans rien modifier.)*
 
 ---
 

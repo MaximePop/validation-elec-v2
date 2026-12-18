@@ -1,0 +1,20 @@
+{
+  "collectionId": "demo_corpus",
+  "excludeMetadata": {
+    "onlyDeclared": true
+  },
+  "metadataDisplayOrder": [
+    "dct:title",
+    "schema:editor",
+    "schema:contributor",
+    "dct:issued",
+    "dct:license"
+  ],
+  "metadataRename": {
+    "dct:title": "Titre",
+    "schema:editor": "Éditeur scientifique",
+    "schema:contributor": "Contributeurs",
+    "dct:issued": "Date de publication",
+    "dct:license": "Licence"
+  }
+}

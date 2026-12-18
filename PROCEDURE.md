@@ -26,13 +26,25 @@ Pour le détail technique de chaque détecteur, consulter [`CONTROLES.md`](CONTR
 
 ## 2. Préparation (une seule fois par poste)
 
-1. Copier `.env.example` en `.env` et renseigner les chemins locaux (`VCE_API`, `VCE_APP`, `VCE_RACINE`, `VCE_DEPOTS`, `VCE_SETTINGS`, `VCE_DOTS`, `VCE_DOTS_VUE`, `VCE_PUBLIC`, `VCE_TRANSFORM`, `VCE_BASEX`, `VCE_ETALON`).
-2. Installer les dépendances Python et les navigateurs Playwright :
+1. Installer les dépendances Python et les navigateurs Playwright :
    ```powershell
    python -m pip install -r requirements.txt
    python -m playwright install chromium firefox webkit
    ```
-3. Vérifier l'environnement complet :
+2. Vérifier l'installation hors ligne sur la fixture embarquée :
+   ```powershell
+   python recette.py auto-test
+   ```
+3. Cloner les dépôts corpus + `dots-vue-elec-settings` + `hteiml` et générer `.env` automatiquement :
+   ```powershell
+   # Si DoTS / dots-vue sont déjà installés ailleurs :
+   python recette.py installer --coll actifs
+   # Sur un poste vierge (installe aussi DoTS + BaseX 12.4 + dots-vue dans ./stack/) :
+   python recette.py installer --coll actifs --avec-serveurs
+   python recette.py charger --coll christofle,editsdepacification
+   ```
+   *(Ou copier manuellement `.env.example` en `.env` si les dépôts et serveurs existent déjà sur le poste.)*
+4. Vérifier l'environnement complet :
    ```powershell
    python recette.py check-env
    ```

@@ -140,23 +140,27 @@ def installer_outils(forcer=False):
     print("  java : %s" % ((err or out).splitlines() or ["introuvable"])[0])
 
 
-def cloner(conf, depots, maj):
+def cloner(conf, depots, maj, filtres=None):
     org = conf["organisation"].rstrip("/")
-    a_faire = [(c["depot"], c["branche"], os.path.join(depots, c["depot"])) for c in conf["corpus"]]
-    a_faire.append((conf["settings"]["depot"], conf["settings"]["branche"],
+    a_faire = [
+        (c.get("github", c["depot"]), c["depot"], c["branche"], os.path.join(depots, c["depot"]))
+        for c in conf["corpus"]
+        if not filtres or c["id"] in filtres or c["depot"] in filtres
+    ]
+    a_faire.append((conf["settings"]["depot"], conf["settings"]["depot"], conf["settings"]["branche"],
                     os.path.join(depots, conf["settings"]["depot"])))
     # hteiml à l'emplacement que les XSL attendent : <depot>/transform/../../renderers/hteiml
-    a_faire.append((conf["hteiml"]["depot"], conf["hteiml"]["branche"],
+    a_faire.append((conf["hteiml"]["depot"], conf["hteiml"]["depot"], conf["hteiml"]["branche"],
                     os.path.join(depots, "renderers", "hteiml")))
-    for depot, branche, cible in a_faire:
+    for gh_nom, depot, branche, cible in a_faire:
         if os.path.isdir(os.path.join(cible, ".git")):
             if maj:
                 rc, out, err = lancer(["git", "-C", cible, "pull", "--ff-only"])
                 print("  %-26s pull : %s" % (depot, (out or err).strip().splitlines()[-1:] or ""))
             continue
         os.makedirs(os.path.dirname(cible), exist_ok=True)
-        rc, out, err = lancer(["git", "clone", "--branch", branche, "%s/%s.git" % (org, depot), cible])
-        print("  %-26s clone %s : %s" % (depot, branche, "ok" if rc == 0 else err.strip()[-200:]))
+        rc, out, err = lancer(["git", "clone", "--branch", branche, "%s/%s.git" % (org, gh_nom), cible])
+        print("  %-26s clone %s (%s) : %s" % (depot, branche, gh_nom, "ok" if rc == 0 else err.strip()[-200:]))
 
 
 # ------------------------------------------------------------------ communs
@@ -694,15 +698,19 @@ def rapports_par_corpus(R, choisis, sortie, entete):
 
 
 def main():
+    sys.path.insert(0, os.path.join(ICI, "service"))
+    import config as cfg  # noqa: E402
+
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--installer", action="store_true", help="télécharger les outils et cloner les dépôts")
     ap.add_argument("--maj", action="store_true", help="git pull des clones avant de valider")
     ap.add_argument("--coll", default="", help="corpus séparés par des virgules (défaut : tous)")
     ap.add_argument("--controles", default=",".join(CONTROLES))
-    ap.add_argument("--depots", default=os.path.join(ICI, "depots"),
-                    help="dossier des clones chartes/<depot> (défaut : ./depots)")
+    ap.add_argument("--depots", default=cfg.DEPOTS,
+                    help="dossier des clones chartes/<depot> (défaut : VCE_DEPOTS ou ./depots)")
     ap.add_argument("--hteiml", default="", help="clone de hteiml (défaut : <depots>/renderers/hteiml)")
-    ap.add_argument("--settings", default="", help="clone de dots-vue-elec-settings (défaut : <depots>/dots-vue-elec-settings)")
+    ap.add_argument("--settings", default=cfg.SETTINGS if os.path.isdir(cfg.SETTINGS) else "",
+                    help="clone de dots-vue-elec-settings (défaut : VCE_SETTINGS ou <depots>/dots-vue-elec-settings)")
     ap.add_argument("--basex", default=BASEX if os.path.isfile(os.path.join(BASEX, "BaseX.jar")) else "",
                     help="dossier de BaseX 12 (avec BaseX.jar), pour régénérer le mapping "
                          "(défaut : outils/basex, posé par --installer)")
@@ -713,11 +721,12 @@ def main():
     conf = json.load(open(os.path.join(ICI, "corpus.json"), encoding="utf-8"))
     hteiml = a.hteiml or os.path.join(a.depots, "renderers", "hteiml")
     settings = a.settings or os.path.join(a.depots, conf["settings"]["depot"])
+    filtres_clone = set(cfg.selectionner_corpus(a.coll)) if a.coll else None
     if a.installer:
         installer_outils()
-        cloner(conf, a.depots, a.maj)
+        cloner(conf, a.depots, a.maj, filtres=filtres_clone)
     elif a.maj:
-        cloner(conf, a.depots, True)
+        cloner(conf, a.depots, True, filtres=filtres_clone)
     manque = [p for p in (JING, SAXON, TEI_ALL) if not os.path.isfile(p)]
     if manque:
         sys.exit("Outils absents (%s) : lancer d'abord  python valider.py --installer"
@@ -738,7 +747,7 @@ def main():
 
     R = Resultats()
     for c in corpus:
-        depot = os.path.join(a.depots, c["depot"])
+        depot = cfg.chemin_depot(c["id"], a.depots)
         print("\n== %s  (%s)" % (c["id"], depot))
         if not os.path.isdir(depot):
             for k in choisis:

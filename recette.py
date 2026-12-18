@@ -3,6 +3,9 @@
 Lit automatiquement .env à la racine du dépôt (voir .env.example).
 
 Exemples :
+    python recette.py auto-test
+    python recette.py installer --coll actifs --deps --avec-serveurs
+    python recette.py charger --coll christofle,editsdepacification
     python recette.py check-env
     python recette.py rapide --coll publies
     python recette.py v6 --coll christofle,cartulaires
@@ -111,6 +114,23 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("check-env", help="Vérifie prérequis, services et concordance corpus.json ↔ DTS")
+    sub.add_parser("auto-test", help="Auto-test hors ligne sur la fixture embarquée (exécutable dès le git clone)")
+
+    p_inst = sub.add_parser("installer", help="Clone les corpus + settings + hteiml (+ serveurs DoTS/dots-vue) et génère .env")
+    p_inst.add_argument("--coll", default="actifs", help="Corpus à cloner ('publies', 'actifs', 'tous', ou liste)")
+    p_inst.add_argument("--exclure", default="mai68,bede,therouanne,architectes")
+    p_inst.add_argument("--depth", type=int, default=1)
+    p_inst.add_argument("--maj", action="store_true")
+    p_inst.add_argument("--deps", action="store_true", help="Installe aussi pip requirements + navigateurs Playwright")
+    p_inst.add_argument("--avec-serveurs", action="store_true", help="Clone aussi DoTS + dots-vue + BaseX 12.4")
+    p_inst.add_argument("--forcer-env", action="store_true")
+    p_inst.add_argument("--dry-run", action="store_true")
+
+    p_chg = sub.add_parser("charger", help="Ingère un ou plusieurs corpus clonés dans BaseX et déploie leurs XSL")
+    p_chg.add_argument("--coll", required=True)
+    p_chg.add_argument("--exclure", default="mai68,bede,therouanne,architectes")
+    p_chg.add_argument("--nettoyer", action="store_true")
+    p_chg.add_argument("--dry-run", action="store_true")
 
     def add_common(p):
         p.add_argument("--coll", default="actifs", help="Liste de corpus, ou 'publies', 'actifs', 'tous'")
@@ -169,6 +189,35 @@ def main():
 
     if args.cmd == "check-env":
         return cmd_check_env(args)
+
+    if args.cmd == "auto-test":
+        return run_cmd([py, ROOT / "auto_test.py"])
+
+    if args.cmd == "installer":
+        cmd = [py, ROOT / "bootstrap.py", "installer", "--coll", args.coll, "--depth", str(args.depth)]
+        if args.exclure:
+            cmd += ["--exclure", args.exclure]
+        if args.maj:
+            cmd.append("--maj")
+        if args.deps:
+            cmd.append("--deps")
+        if args.avec_serveurs:
+            cmd.append("--avec-serveurs")
+        if args.forcer_env:
+            cmd.append("--forcer-env")
+        if args.dry_run:
+            cmd.append("--dry-run")
+        return run_cmd(cmd)
+
+    if args.cmd == "charger":
+        cmd = [py, ROOT / "bootstrap.py", "charger", "--coll", args.coll]
+        if args.exclure:
+            cmd += ["--exclure", args.exclure]
+        if args.nettoyer:
+            cmd.append("--nettoyer")
+        if args.dry_run:
+            cmd.append("--dry-run")
+        return run_cmd(cmd)
 
     if args.cmd == "api":
         if not cfg.DOTS or not cfg.BASEX_BIN:

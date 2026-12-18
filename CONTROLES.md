@@ -75,8 +75,10 @@ Ces contrôles pilotent de vrais navigateurs headless (Chromium, Firefox, WebKit
 
 ## 6. Inventaire complet des fichiers du dépôt
 
-### Racine (lanceurs, configuration, rapports de référence)
+### Racine (lanceurs, configuration, bootstrap, rapports de référence)
 - `recette.py` / `recette.ps1` — Lanceur unifié portable (Python + wrapper PowerShell 5.1).
+- `bootstrap.py` (`recette.py installer` / `recette.py charger`) — Clonage automatique des corpus (`chartes/<github>`), `dots-vue-elec-settings`, `hteiml`, installation optionnelle de la pile complète (`dots` + `dots-vue` + BaseX 12.4 + `Saxon-HE`), génération de `.env` et ingestion BaseX portable sans Git Bash ni WSL.
+- `auto_test.py` (`recette.py auto-test`) + `fixtures/` — Auto-test hors ligne exécutable dès le `git clone` (TEI P5 Jing, Saxon-HE, `tinycss2`, `controle_configs_tei`, syntaxe de tous les scripts).
 - `corpus.json` — Source de vérité des 26 corpus (IDs DTS, statuts, dépôts locaux, noms GitHub, branches, settings, anciens IDs).
 - `derogations.json` — Registre versionné des dérogations temporaires.
 - `.env.example` — Modèle de configuration locale (aucun chemin machine figé).
@@ -105,4 +107,4 @@ Avant la publication de ce dépôt, l'ensemble de la suite a été audité pour 
    - `service/controle_portail.py` : détection des redirections silencieuses sur `/<coll>/about` et prise en charge de `.tf-csv` (export CSV des tableaux filtrables).
    - `service/couverture_texte.py` : ajout du contrôle complémentaire **sac de mots** (`taux_sac_de_mots`) pour distinguer une perte réelle d'un réordonnancement XSL en tableau.
 5. **Diagnostic complet dans `recette.py check-env`** : vérifie Python, Git, Java, Node.js, modules Python (`lxml`, `tinycss2`, `playwright`), présence des binaires Playwright (`chromium`, `firefox`, `webkit`), chemins `.env`, disponibilité DoTS/`dots-vue` et concordance `corpus.json` ↔ catalogue DTS.
-6. **Exécution vérifiée** : les **43 scripts Python** passent la vérification syntaxique, d'import et `--help` sans erreur.
+6. **Exécution vérifiée** : les **45 scripts Python** passent la vérification syntaxique, d'import et `--help` sans erreur, et `python recette.py auto-test` valide hors ligne toute la chaîne Python + Java (Jing, Saxon-HE, `tei_all.rng`, `tinycss2`) sur `fixtures/demo_corpus/`.
