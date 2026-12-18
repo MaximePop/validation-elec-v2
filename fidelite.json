@@ -1,0 +1,136 @@
+{
+  "_comment": "Les pages HTML de rétroconversion sont archivées dans etalon-elec/; {etalon} est résolu via service/config.py. Les chemins TEI sont relatifs au dossier des dépôts (--depots).",
+  "volets": [
+    {
+      "id": "mh-texte",
+      "titre": "Monuments historiques — procès-verbaux (102 années)",
+      "pages": "{etalon}/monumentshistoriques/dump-retroconversion/Annees/[0-9][0-9][0-9][0-9].html",
+      "contenu": "//div[@id='article']",
+      "exclure": [],
+      "retirer": [],
+      "sans_nombres": true,
+      "tei": [
+        "monumentshistoriques/data/mh-pv.xml"
+      ]
+    },
+    {
+      "id": "bellelay-texte",
+      "titre": "Bellelay — pages du site",
+      "pages": "{etalon}/bellelay/dump-retroconversion/data/dump_html/*.html",
+      "contenu": "//div[@class='window']",
+      "exclure": [
+        "//div[@class='logo']",
+        "//div[@id='menu']",
+        "//ul[@class='onglets']",
+        "//span[@id='imprim']",
+        "//form"
+      ],
+      "retirer": [
+        "Document précédent",
+        "Document suivant",
+        "Chapitre précédent",
+        "Chapitre suivant"
+      ],
+      "tei": [
+        "bellelay/data/bellelay.xml"
+      ]
+    },
+    {
+      "id": "delescluze-texte",
+      "titre": "Delescluze — pages du site (édition et transcription)",
+      "pages": "{etalon}/delescluze/dump-retroconversion/data/legacy/**/*.html",
+      "contenu": "//section[@id='content']",
+      "exclure": [
+        "//section[@id='facsimile']",
+        "//nav",
+        "//*[@id='pages-list']",
+        "//*[@id='text-menu']",
+        "//*[@id='months-list']",
+        "//*[@id='letters-list']",
+        "//*[@id='floatingTexts-list']",
+        "//*[contains(@class,'linksToEdition')]",
+        "//*[contains(@class,'pageUrl')]",
+        "//*[@id='backToTop']"
+      ],
+      "retirer": [
+        "URL de cette page",
+        "Retour",
+        "Top",
+        "Personne citée dans :",
+        "Identifiant international :",
+        "(Adresse perpendiculaire à la feuille : )",
+        "Autre(s) notice(s) relative(s) à la même personne :",
+        "[trad.]",
+        "trad."
+      ],
+      "sans_lettres_isolees": true,
+      "tei": [
+        "delescluze/data/delescluze.xml"
+      ]
+    },
+    {
+      "id": "sd-inventaire",
+      "titre": "Saint-Denis — Inventaire général (notices)",
+      "pages": "{etalon}/saint-denis/dump-retroconversion/inventaire/ead-fragment.xsp__c=ISD-vol*.html",
+      "contenu": "//div[@id='pl-pgd-cnt']",
+      "exclure": [
+        "//div[contains(@class,'pl-pgd-ancestors')]",
+        "//*[contains(@class,'pl-bttn-sync')]",
+        "//*[@id='pl-pg-body-tool-box']",
+        "//div[contains(@class,'pl-pgd-children')]"
+      ],
+      "retirer": [],
+      "tei": [
+        "cartulaires/data/saint-denis-cartulaire-blanc/inventaire-general/ISD-vol*.xml"
+      ]
+    },
+    {
+      "id": "sd-site",
+      "titre": "Saint-Denis — pages du site",
+      "pages": "{etalon}/saint-denis/dump-retroconversion/site/html/**/*.html",
+      "contenu": "//div[@id='pl-pg-body-main-mcol']",
+      "exclure": [
+        "//form"
+      ],
+      "retirer": [],
+      "tei": [
+        "cartulaires/data/saint-denis-cartulaire-blanc/saint-denis-site.xml",
+        "cartulaires/data/saint-denis-cartulaire-blanc/cartulaire-blanc-edition/*.xml",
+        "cartulaires/data/saint-denis-cartulaire-blanc/inventaire-general/*.xml",
+        "cartulaires/data/saint-denis-cartulaire-blanc/saint-denis-haut-moyen-age/*.xml"
+      ]
+    },
+    {
+      "id": "sd-ully",
+      "titre": "Saint-Denis — cartulaire d'Ully (fragments Pleade)",
+      "pages": "{etalon}/saint-denis/dump-retroconversion/fragments/ully/*.html",
+      "contenu": "//div[@id='pl-pgd-cnt']",
+      "exclure": [
+        "//*[@id='pl-pg-body-tool-box']",
+        "//*[contains(@class,'pl-bttn-sync')]",
+        "//*[contains(@class,'tei-summary-refurl')]",
+        "//*[contains(@class,'anchor')]"
+      ],
+      "retirer": [],
+      "tei": [
+        "cartulaires/data/saint-denis-cartulaire-blanc/cartulaire-blanc-edition/ully.xml"
+      ]
+    }
+  ],
+  "index": [
+    {
+      "id": "mh-index",
+      "type": "mh",
+      "titre": "Monuments historiques — index (nominum, rapporteurs, Mérimée, Palissy, extraneum, stations de tourisme)",
+      "pages": "{etalon}/monumentshistoriques/dump-retroconversion/Annees/index_*.html",
+      "tei": "monumentshistoriques/data"
+    },
+    {
+      "id": "bellelay-index",
+      "type": "bellelay",
+      "titre": "Bellelay — index du manuscrit",
+      "pages": "{etalon}/bellelay/dump-retroconversion/index-manuscrit/*.html",
+      "tei": "bellelay/data/bellelay.xml"
+    }
+  ]
+}

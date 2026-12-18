@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+depots/
+depots_ref/
+etalon-elec/
+rapports/
+.playwright-mcp/
+*.log
+*.err

@@ -1,0 +1,38 @@
+{
+  "_comment": "Source de vérité unique synchronisée sur les identifiants DTS réels au 17/12/2026. statut : 'publie' (dans les filtres d'accueil elec.conf.json), 'en-cours' (migré et servi, hors filtres d'accueil), 'integre' (servi dans une autre base, ex. saint-denis dans cartulaires), 'hors-perimetre' (sans .conf.json ou retiré de la migration).",
+  "organisation": "https://github.com/chartes",
+  "hteiml": {"depot": "hteiml", "branche": "responsive-html-css"},
+  "settings": {"depot": "dots-vue-elec-settings", "branche": "migration"},
+  "references_rapides": [],
+  "corpus": [
+    {"id": "cartulaires",          "nom": "Cartulaires numérisés d'Île-de-France", "statut": "publie",         "depot": "cartulaires",          "branche": "migration",     "settings": "cartulaires",          "modifs": "TEI trop remanié depuis l'import pour qu'une liste des modifications ait un sens"},
+    {"id": "christofle",           "nom": "Christofle",                            "statut": "publie",         "depot": "christofle",           "branche": "migration",     "settings": "christofle"},
+    {"id": "chroniqueslatines",    "nom": "Chroniques latines",                    "statut": "publie",         "depot": "chroniqueslatines",    "branche": "migration",     "settings": "chroniqueslatines"},
+    {"id": "cid",                  "nom": "CID",                                   "statut": "publie",         "depot": "cid",                  "branche": "migration",     "settings": "cid"},
+    {"id": "cjc",                  "nom": "CJC",                                   "statut": "publie",         "depot": "cjc",                  "branche": "migration",     "settings": "cjc",                  "github": "CJC"},
+    {"id": "dubourg",              "nom": "Dubourg",                               "statut": "publie",         "depot": "dubourg",              "branche": "migration",     "settings": "dubourg"},
+    {"id": "ducange",              "nom": "Du Cange",                              "statut": "publie",         "depot": "ducange",              "branche": "migration",     "settings": "ducange"},
+    {"id": "editsdepacification",  "nom": "Édits de pacification",                 "statut": "publie",         "depot": "editsdepacification",  "branche": "migration",     "settings": "editsdepacification",  "ancien_id": "edits",          "etalon": "edits"},
+    {"id": "interpares2",          "nom": "InterPARES 2",                          "statut": "publie",         "depot": "interpares2",          "branche": "migration",     "settings": "interpares2"},
+    {"id": "montferrand",          "nom": "Montferrand",                           "statut": "publie",         "depot": "montferrand",          "branche": "migration",     "settings": "montferrand",          "etalon": "comptes"},
+    {"id": "morchesne",            "nom": "Formulaires (Morchesne)",               "statut": "publie",         "depot": "morchesne",            "branche": "migration",     "settings": "morchesne",            "ancien_id": "formulaires",    "etalon": "formulaires"},
+    {"id": "obituairestmont",      "nom": "Obituaires (Saint-Mont)",               "statut": "publie",         "depot": "obituairestmont",      "branche": "migration",     "settings": "obituairestmont",      "ancien_id": "obituaires",     "etalon": "obituaires"},
+    {"id": "saintgermaindespres",  "nom": "Saint-Germain-des-Prés",                "statut": "publie",         "depot": "saintgermaindespres",  "branche": "migration",     "settings": "saintgermaindespres"},
+    {"id": "sanctoral",            "nom": "Sanctoral",                             "statut": "publie",         "depot": "sanctoral",            "branche": "migration",     "settings": "sanctoral",            "ancien_id": "sanctoral_elec", "etalon": "sanctoral_elec"},
+
+    {"id": "actesroyauxdupoitou",  "nom": "Actes royaux du Poitou",                "statut": "en-cours",       "depot": "actesroyauxdupoitou",  "branche": "migration",     "settings": "actesroyauxdupoitou"},
+    {"id": "bellelay",             "nom": "Bellelay",                              "statut": "en-cours",       "depot": "bellelay",             "branche": "migration",     "settings": "bellelay",             "modifs": "TEI rétroconverti depuis le HTML de l'ancien site : la fidélité (fidelite.py) le valide"},
+    {"id": "delescluze",           "nom": "Delescluze",                            "statut": "en-cours",       "depot": "delescluze",           "branche": "migration",     "settings": "delescluze",           "modifs": "TEI rétroconverti depuis le HTML de l'ancien site : la fidélité (fidelite.py) le valide"},
+    {"id": "monumentshistoriques", "nom": "Monuments historiques",                 "statut": "en-cours",       "depot": "monumentshistoriques", "branche": "migration",     "settings": "monumentshistoriques", "modifs": "TEI rétroconverti depuis le HTML de l'ancien site : la fidélité (fidelite.py) le valide"},
+    {"id": "testaments",           "nom": "Testaments de Charles VI",              "statut": "en-cours",       "depot": "testaments",           "branche": "master",        "settings": "testaments",           "github": "testaments-charlesVI"},
+    {"id": "testaments-poilus",    "nom": "Testaments de poilus",                  "statut": "en-cours",       "depot": "testaments-poilus",    "branche": "migration",     "settings": "testaments-poilus"},
+
+    {"id": "saint-denis",          "nom": "Saint-Denis (dans Cartulaires)",        "statut": "integre",        "depot": "saint-denis",          "branche": "migration",     "settings": "saint-denis",          "parent_base": "cartulaires", "modifs": "TEI en partie rétroconverti (Inventaire, Ully) : la fidélité (fidelite.py) le valide"},
+
+    {"id": "arbrissel",            "nom": "Arbrissel",                             "statut": "hors-perimetre", "depot": "arbrissel",            "branche": "migration",     "settings": "arbrissel",            "github": "abrissel"},
+    {"id": "architectes",          "nom": "Architectes diocésains",                "statut": "hors-perimetre", "depot": "architectes",          "branche": "migration",     "settings": "architectes",          "github": "architecte", "modifs": "TEI rétroconverti depuis les notices HTML de l'ancien site"},
+    {"id": "bede",                 "nom": "BÈDE",                                  "statut": "hors-perimetre", "depot": "bede",                 "branche": "migration",     "settings": "bede"},
+    {"id": "mai68",                "nom": "Mai 68",                                "statut": "hors-perimetre", "depot": "mai68",                "branche": "migration",     "settings": "mai68"},
+    {"id": "therouanne",           "nom": "Thérouanne",                            "statut": "hors-perimetre", "depot": "therouanne",           "branche": "migration",     "settings": "therouanne"}
+  ]
+}

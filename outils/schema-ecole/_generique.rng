@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rng:grammar xmlns:rng="http://relaxng.org/ns/structure/1.0"
+    datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes"
+    ns="http://www.tei-c.org/ns/1.0">
+  <rng:include href="teiHeader.rng"/>
+  <rng:include href="texte.rng"/>
+  <rng:start combine="choice">
+    <rng:element name="TEI">
+      <rng:optional><rng:attribute name="xml:id"/></rng:optional>
+      <rng:ref name="teiHeader"/>
+      <rng:element name="text">
+        <rng:optional><rng:ref name="front"/></rng:optional>
+        <rng:element name="body">
+          <rng:zeroOrMore><rng:ref name="div"/></rng:zeroOrMore>
+        </rng:element>
+        <rng:optional><rng:ref name="back"/></rng:optional>
+      </rng:element>
+    </rng:element>
+  </rng:start>
+</rng:grammar>

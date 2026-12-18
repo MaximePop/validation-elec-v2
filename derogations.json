@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "regles": "Une dérogation n'écrase JAMAIS le verdict automatique dans consolider.py : elle s'affiche à côté du constat brut et expire automatiquement après 'expiration' (YYYY-MM-DD).",
+  "derogations": [
+    {
+      "corpus": "cid",
+      "validations": ["V1", "V6"],
+      "motif": "Écarts tei_all/mapping hérités et front cid2012 en attente de validation éditoriale",
+      "responsable": "Maxime Popineau",
+      "date": "2026-12-15",
+      "expiration": "2027-01-31"
+    },
+    {
+      "corpus": "cartulaires",
+      "validations": ["V1", "V4", "V7"],
+      "motif": "Écarts tei_all/mapping hérités et 10 notes sans appel à arbitrer avec l'éditeur",
+      "responsable": "Maxime Popineau",
+      "date": "2026-12-15",
+      "expiration": "2027-01-31"
+    },
+    {
+      "corpus": "testaments-poilus",
+      "validations": ["V1", "V6"],
+      "motif": "Paragraphe sur l'index des lieux de décès et mapping à trancher",
+      "responsable": "Maxime Popineau",
+      "date": "2026-12-15",
+      "expiration": "2027-01-31"
+    },
+    {
+      "corpus": "saint-denis",
+      "validations": ["V6"],
+      "motif": "Anciens crédits/contacts non repris sur le site moderne",
+      "responsable": "Maxime Popineau",
+      "date": "2026-12-15",
+      "expiration": "2027-01-31"
+    }
+  ]
+}
